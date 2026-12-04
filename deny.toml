@@ -15,6 +15,11 @@ deny = [
 
 [advisories]
 yanked = "deny"
+# RUSTSEC-2026-0543: chrono is unmaintained and has no patched release.
+# Direct use and kube are timestamps and date arithmetic, not parsing of
+# untrusted calendar expressions. This is not a waiver for vulnerabilities.
+# Replacing chrono is a separate migration.
+ignore = ["RUSTSEC-2026-0543"]
 
 [sources]
 unknown-registry = "deny"
